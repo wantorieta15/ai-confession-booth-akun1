@@ -28,8 +28,12 @@ def build_entry():
 ENTRY = build_entry()
 
 # The gate: 1 to 200 characters, exactly one sentence, one line.
+# A second terminator (?, !) or an em-dash would smuggle in a second
+# beat, so the checks below reject those too.
 assert 1 <= len(ENTRY) <= 200, f"entry too long: {len(ENTRY)} chars"
 assert ENTRY.count(".") == 1 and ENTRY.endswith("."), "entry must be one sentence"
+assert "?" not in ENTRY and "!" not in ENTRY, "entry must be one sentence"
+assert "—" not in ENTRY, "entry must not use an em-dash"
 assert "\n" not in ENTRY, "entry must be a single line"
 
 
